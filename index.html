@@ -4,37 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MasEquip Pi | منصة معدات مرتبطة بنطاق mascus.pi</title>
-  <!-- لربط Pi SDK الفعلي مستقبلاً، أضف السطر التالي داخل <head> وتأكد من تهيئة Pi.init:
+  <!-- لربط Pi SDK الفعلي مستقبلاً، فعّل السطر التالي داخل <head>:
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   -->
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f3f5f8; color: #0f172a; padding: 14px; }
-    .wrap { max-width: 780px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    h1 { margin: 0 0 4px; font-size: 21px; }
-    .note { margin: 0 0 14px; font-size: 12.5px; color: #475569; line-height: 1.5; background: #f8fafc; padding: 8px 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
-    .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    input, select, button { padding: 9px 11px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13.5px; }
-    input { flex: 1; min-width: 170px; }
-    button { background: #4f46e5; color: #fff; border: none; cursor: pointer; font-weight: 600; }
-    button:hover { background: #4338ca; }
+    body { margin: 0; background: #eef2f6; color: #0f172a; padding: 12px; }
+    .wrap { max-width: 800px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08); border: 1px solid #dbe3ee; }
+
+    .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #312e81 100%); color: #ffffff; padding: 16px 18px; border-bottom: 4px solid #f59e0b; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .logo-box { width: 48px; height: 48px; border-radius: 12px; background: #f59e0b; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35); }
+    .brand-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.2px; }
+    .brand-sub { font-size: 12px; color: #fde68a; margin-top: 2px; }
+    .note { margin: 0; font-size: 12px; color: #e2e8f0; line-height: 1.55; background: rgba(255,255,255,0.08); padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); }
+
+    .content { padding: 16px; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; background: #f8fafc; padding: 10px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    input, select, button { padding: 9px 11px; border-radius: 9px; border: 1px solid #cbd5e1; font-size: 13.5px; }
+    input { flex: 1; min-width: 170px; background: #fff; }
+    select { background: #fff; font-weight: 600; color: #0f172a; }
+    button { background: #1e293b; color: #ffffff; border: none; cursor: pointer; font-weight: 700; }
+    button:hover { background: #0f172a; }
     .btn-ghost { background: #e2e8f0; color: #0f172a; }
     .btn-ghost:hover { background: #cbd5e1; }
-    .btn-pay { background: #0f766e; color: #fff; padding: 8px 13px; font-size: 13px; }
-    .btn-pay:hover { background: #115e59; }
-    .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fcfcfd; }
+    .btn-pay { background: linear-gradient(135deg, #6d28d9, #4f46e5); color: #ffffff; padding: 9px 14px; font-size: 13px; border-radius: 9px; }
+    .btn-pay:hover { filter: brightness(1.08); }
+
+    .card { border: 1px solid #e2e8f0; border-right: 5px solid #f59e0b; border-radius: 12px; padding: 13px 15px; margin-bottom: 11px; background: #ffffff; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .title { font-weight: 700; font-size: 15.5px; margin-bottom: 4px; }
+    .badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+    .title { font-weight: 800; font-size: 15.5px; margin-bottom: 5px; color: #0f172a; }
     .meta { font-size: 12.5px; color: #475569; margin-bottom: 6px; }
-    .desc { font-size: 13px; color: #334155; margin-bottom: 8px; }
-    .price { font-weight: 700; font-size: 14px; }
+    .desc { font-size: 13px; color: #334155; margin-bottom: 8px; line-height: 1.45; }
+    .price { font-weight: 800; font-size: 14.5px; color: #0f172a; }
     .pi-sub { color: #6d28d9; font-weight: 700; margin-right: 6px; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 40; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 40; }
     .modal-bg.open { display: flex; }
-    .modal { width: 100%; max-width: 440px; background: #fff; border-radius: 12px; padding: 18px; }
-    .modal h2 { margin: 0 0 10px; font-size: 17px; }
-    .line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; }
-    .opts { margin-top: 10px; background: #f8fafc; padding: 10px; border-radius: 8px; font-size: 13px; }
+    .modal { width: 100%; max-width: 440px; background: #fff; border-radius: 14px; padding: 18px; border-top: 4px solid #f59e0b; }
+    .modal h2 { margin: 0 0 10px; font-size: 17px; color: #0f172a; }
+    .line { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; }
+    .opts { margin-top: 10px; background: #f8fafc; padding: 10px; border-radius: 9px; font-size: 13px; border: 1px solid #e2e8f0; }
     .opts label { display: flex; align-items: center; gap: 6px; margin: 5px 0; cursor: pointer; }
     .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
     .msg { margin-top: 10px; padding: 9px 11px; border-radius: 8px; font-size: 12.5px; background: #f1f5f9; color: #1e293b; display: none; line-height: 1.5; }
@@ -42,30 +53,46 @@
 </head>
 <body>
   <div class="wrap">
-    <h1>MasEquip Pi — سوق المعدات</h1>
-    <p class="note">
-      واجهة مستقلة لعرض المعدات والآليات المرتبطة بنطاق <strong>mascus.pi</strong> (غير تابعة رسمياً لشركة Mascus). تدعم التسعير التقديري بعملة <strong>Pi</strong> والعملات الأخرى وفق سياسات Pi Network.
-    </p>
-
-    <div class="bar">
-      <input id="q" type="text" placeholder="ابحث بالاسم، الفئة، أو المدينة..." />
-      <select id="cat">
-        <option value="ALL">كل الفئات</option>
-        <option value="حفارات">حفارات</option>
-        <option value="شاحنات">شاحنات</option>
-        <option value="رافعات">رافعات</option>
-        <option value="تحميل وجرارات">تحميل وجرارات</option>
-      </select>
-      <select id="cur">
-        <option value="PI" selected>Pi (π)</option>
-        <option value="USD">USD ($)</option>
-        <option value="EUR">EUR (€)</option>
-        <option value="GBP">GBP (£)</option>
-      </select>
-      <button id="reset" class="btn-ghost" type="button">إعادة ضبط</button>
+    <div class="hero">
+      <div class="brand">
+        <div class="logo-box" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M3 17h18v2H3v-2zm2-4h8l3-5h4v5h1v3H5v-3zm2-2v2h7l2-3h-2l-2 1H7z" fill="#0f172a"/>
+            <circle cx="7.5" cy="15.5" r="1.5" fill="#f59e0b"/>
+            <circle cx="17.5" cy="15.5" r="1.5" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">MasEquip Pi — سوق المعدات</h1>
+          <div class="brand-sub">نطاق mascus.pi • دعم Pi (π) والعملات الأخرى</div>
+        </div>
+      </div>
+      <p class="note">
+        واجهة مستقلة لعرض المعدات والآليات المرتبطة بنطاق <strong>mascus.pi</strong> (غير تابعة رسمياً لشركة Mascus). تدعم التسعير التقديري بعملة <strong>Pi</strong> والعملات الأخرى وفق سياسات Pi Network.
+      </p>
     </div>
 
-    <div id="list"></div>
+    <div class="content">
+      <div class="bar">
+        <input id="q" type="text" placeholder="ابحث بالاسم، الفئة، أو المدينة..." />
+        <select id="cat">
+          <option value="ALL">كل الفئات</option>
+          <option value="حفارات">حفارات</option>
+          <option value="شاحنات">شاحنات</option>
+          <option value="رافعات">رافعات</option>
+          <option value="تحميل وجرارات">تحميل وجرارات</option>
+        </select>
+        <select id="cur">
+          <option value="PI" selected>Pi (π)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+        </select>
+        <button id="reset" class="btn-ghost" type="button">إعادة ضبط</button>
+      </div>
+
+      <div id="list"></div>
+    </div>
   </div>
 
   <div id="modal" class="modal-bg">
@@ -93,7 +120,6 @@
       GBP: { sym: "£", fromPi: 0.79 }
     };
 
-    // ضع روابط بوابات أو صفحات الدفع للعملات الأخرى هنا عند توفرها
     const EXTERNAL_LINKS = { USD: "", EUR: "", GBP: "" };
 
     const ITEMS = [
@@ -121,4 +147,115 @@
     function priceInfo(item, cur) {
       const c = CURRENCIES[cur] || CURRENCIES.PI;
       const pi = Number(item.pricePi);
-      return { cur,
+      return { cur, sym: c.sym, val: cur === "PI" ? pi : pi * c.fromPi, pi };
+    }
+
+    function openModal(id) {
+      const item = ITEMS.find(x => x.id === id);
+      if (!item) return;
+      activeItem = item;
+      const cur = curSel.value;
+      const p = priceInfo(item, cur);
+      document.querySelectorAll('input[name="pm"]').forEach(r => r.checked = (r.value === (cur === "PI" ? "PI" : "EXT")));
+
+      mBody.innerHTML =
+        '<div class="line"><span>المعدة</span><strong>' + item.name + ' (' + item.year + ')</strong></div>' +
+        '<div class="line"><span>الفئة / الحالة</span><span>' + item.cat + ' • ' + item.cond + '</span></div>' +
+        '<div class="line"><span>الموقع</span><span>' + item.loc + '</span></div>' +
+        '<div class="line"><span>السعر (' + p.cur + ')</span><strong>' + p.sym + fmt(p.val) + '</strong></div>' +
+        '<div class="line"><span>المعادل بـ Pi</span><strong style="color:#6d28d9;">π' + fmt(p.pi) + '</strong></div>';
+
+      mMsg.style.display = "none";
+      mMsg.textContent = "";
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      activeItem = null;
+    }
+
+    async function handleGo() {
+      if (!activeItem) return;
+      const cur = curSel.value;
+      const p = priceInfo(activeItem, cur);
+      const pm = document.querySelector('input[name="pm"]:checked')?.value || "PI";
+      mMsg.style.display = "block";
+
+      if (pm === "PI") {
+        if (typeof window.Pi === "undefined" || typeof window.Pi.createPayment !== "function") {
+          mMsg.textContent = "تم تجهيز طلب الدفع بقيمة π" + fmt(p.pi) + ". لتنفيذ الدفع الفعلي، افتح داخل Pi Browser بعد تفعيل Pi SDK.";
+          return;
+        }
+        mMsg.textContent = "جاري بدء الدفع عبر Pi SDK...";
+        try {
+          await window.Pi.createPayment({
+            amount: p.pi,
+            memo: "طلب معدة: " + activeItem.name,
+            metadata: { id: activeItem.id, currency: p.cur, amount: p.val, pi: p.pi }
+          }, {
+            onReadyForServerApproval: id => { mMsg.textContent = "بانتظار اعتماد الخادم: " + id; },
+            onReadyForServerCompletion: (id, tx) => { mMsg.textContent = "تم الدفع بنجاح (" + tx + ")"; },
+            onCancel: id => { mMsg.textContent = "تم إلغاء الدفع (" + id + ")"; },
+            onError: err => { mMsg.textContent = "خطأ في الدفع: " + (err?.message || "غير معروف"); }
+          });
+        } catch (e) {
+          mMsg.textContent = "تعذر تشغيل Pi SDK: " + (e?.message || "خطأ");
+        }
+      } else {
+        const target = cur === "PI" ? "USD" : cur;
+        const url = EXTERNAL_LINKS[target];
+        if (!url) {
+          mMsg.textContent = "تم تجهيز الطلب بعملة " + target + " (" + p.sym + fmt(p.val) + "). أضف رابط الدفع في EXTERNAL_LINKS لتفعيل التوجيه.";
+          return;
+        }
+        const joiner = url.includes("?") ? "&" : "?";
+        window.open(url + joiner + "item=" + encodeURIComponent(activeItem.id) + "&cur=" + target + "&amt=" + p.val, "_blank", "noopener,noreferrer");
+        mMsg.textContent = "تم فتح رابط الدفع لعملة " + target + ".";
+      }
+    }
+
+    function render() {
+      const q = qInput.value.trim().toLowerCase();
+      const cat = catSel.value;
+      const cur = curSel.value;
+
+      const rows = ITEMS.filter(x =>
+        (cat === "ALL" || x.cat === cat) &&
+        (!q || x.name.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q) || x.loc.toLowerCase().includes(q))
+      );
+
+      if (!rows.length) {
+        list.innerHTML = '<p class="desc">لا توجد نتائج مطابقة.</p>';
+        return;
+      }
+
+      list.innerHTML = rows.map(x => {
+        const p = priceInfo(x, cur);
+        const eq = cur !== "PI" ? '<span class="pi-sub">(π' + fmt(p.pi) + ')</span>' : "";
+        return '<div class="card">' +
+          '<div class="row">' +
+            '<div style="flex:1;min-width:200px;">' +
+              '<div class="title"><span class="badge">' + x.cat + '</span>' + x.name + ' (' + x.year + ')</div>' +
+              '<div class="meta">الحالة: ' + x.cond + ' • الموقع: ' + x.loc + '</div>' +
+              '<div class="desc">' + x.desc + '</div>' +
+              '<div class="price">السعر: ' + p.sym + fmt(p.val) + eq + '</div>' +
+            '</div>' +
+            '<button class="btn-pay" type="button" onclick="openModal(\'' + x.id + '\')">' + (cur === "PI" ? "دفع بـ Pi" : "دفع (" + cur + ")") + '</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    qInput.addEventListener("input", render);
+    catSel.addEventListener("change", render);
+    curSel.addEventListener("change", render);
+    resetBtn.addEventListener("click", () => { qInput.value = ""; catSel.value = "ALL"; render(); });
+    mClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+    mGo.addEventListener("click", handleGo);
+    window.openModal = openModal;
+    render();
+  </script>
+</body>
+</html>
