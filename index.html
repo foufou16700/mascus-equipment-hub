@@ -3,52 +3,122 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mascus Equipment Hub — منصة المعدات والآليات (Pi والعملات المتعددة)</title>
-  <!-- تهيئة Pi SDK عند التشغيل داخل متصفح Pi -->
+  <title>MasEquip Pi | منصة معدات مرتبطة بنطاق mascus.pi</title>
+  <!-- لربط Pi SDK الفعلي مستقبلاً، أضف السطر التالي داخل <head> وتأكد من تهيئة Pi.init:
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  -->
   <style>
-    :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --primary: #3b0764;
-      --primary-2: #581c87;
-      --primary-light: #f3e8ff;
-      --gold: #b45309;
-      --gold-bg: #fef3c7;
-      --success: #047857;
-      --success-bg: #d1fae5;
-      --info: #1d4ed8;
-      --info-bg: #dbeafe;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f3f5f8; color: #0f172a; padding: 14px; }
+    .wrap { max-width: 780px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    h1 { margin: 0 0 4px; font-size: 21px; }
+    .note { margin: 0 0 14px; font-size: 12.5px; color: #475569; line-height: 1.5; background: #f8fafc; padding: 8px 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    input, select, button { padding: 9px 11px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13.5px; }
+    input { flex: 1; min-width: 170px; }
+    button { background: #4f46e5; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button:hover { background: #4338ca; }
+    .btn-ghost { background: #e2e8f0; color: #0f172a; }
+    .btn-ghost:hover { background: #cbd5e1; }
+    .btn-pay { background: #0f766e; color: #fff; padding: 8px 13px; font-size: 13px; }
+    .btn-pay:hover { background: #115e59; }
+    .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; background: #fcfcfd; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .title { font-weight: 700; font-size: 15.5px; margin-bottom: 4px; }
+    .meta { font-size: 12.5px; color: #475569; margin-bottom: 6px; }
+    .desc { font-size: 13px; color: #334155; margin-bottom: 8px; }
+    .price { font-weight: 700; font-size: 14px; }
+    .pi-sub { color: #6d28d9; font-weight: 700; margin-right: 6px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 40; }
+    .modal-bg.open { display: flex; }
+    .modal { width: 100%; max-width: 440px; background: #fff; border-radius: 12px; padding: 18px; }
+    .modal h2 { margin: 0 0 10px; font-size: 17px; }
+    .line { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; }
+    .opts { margin-top: 10px; background: #f8fafc; padding: 10px; border-radius: 8px; font-size: 13px; }
+    .opts label { display: flex; align-items: center; gap: 6px; margin: 5px 0; cursor: pointer; }
+    .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .msg { margin-top: 10px; padding: 9px 11px; border-radius: 8px; font-size: 12.5px; background: #f1f5f9; color: #1e293b; display: none; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>MasEquip Pi — سوق المعدات</h1>
+    <p class="note">
+      واجهة مستقلة لعرض المعدات والآليات المرتبطة بنطاق <strong>mascus.pi</strong> (غير تابعة رسمياً لشركة Mascus). تدعم التسعير التقديري بعملة <strong>Pi</strong> والعملات الأخرى وفق سياسات Pi Network.
+    </p>
 
-    * {
-      box-sizing: border-box;
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+    <div class="bar">
+      <input id="q" type="text" placeholder="ابحث بالاسم، الفئة، أو المدينة..." />
+      <select id="cat">
+        <option value="ALL">كل الفئات</option>
+        <option value="حفارات">حفارات</option>
+        <option value="شاحنات">شاحنات</option>
+        <option value="رافعات">رافعات</option>
+        <option value="تحميل وجرارات">تحميل وجرارات</option>
+      </select>
+      <select id="cur">
+        <option value="PI" selected>Pi (π)</option>
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="GBP">GBP (£)</option>
+      </select>
+      <button id="reset" class="btn-ghost" type="button">إعادة ضبط</button>
+    </div>
 
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
+    <div id="list"></div>
+  </div>
 
-    .topbar {
-      background: #1e0638;
-      color: #e9d5ff;
-      font-size: 0.85rem;
-      padding: 9px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+  <div id="modal" class="modal-bg">
+    <div class="modal">
+      <h2>تفاصيل الطلب والدفع</h2>
+      <div id="mBody"></div>
+      <div class="opts">
+        <strong>طريقة الدفع:</strong>
+        <label><input type="radio" name="pm" value="PI" checked /> الدفع عبر Pi Network (π)</label>
+        <label><input type="radio" name="pm" value="EXT" /> الدفع بالعملة المختارة (بوابة/رابط خارجي)</label>
+      </div>
+      <div id="mMsg" class="msg"></div>
+      <div class="actions">
+        <button id="mClose" class="btn-ghost" type="button">إغلاق</button>
+        <button id="mGo" class="btn-pay" type="button">متابعة</button>
+      </div>
+    </div>
+  </div>
 
-    .topbar-badge {
-      background: rgba(255, 255, 255, 0.14
+  <script>
+    const CURRENCIES = {
+      PI:  { sym: "π", fromPi: 1 },
+      USD: { sym: "$", fromPi: 1 },
+      EUR: { sym: "€", fromPi: 0.92 },
+      GBP: { sym: "£", fromPi: 0.79 }
+    };
+
+    // ضع روابط بوابات أو صفحات الدفع للعملات الأخرى هنا عند توفرها
+    const EXTERNAL_LINKS = { USD: "", EUR: "", GBP: "" };
+
+    const ITEMS = [
+      { id: "m1", name: "حفار مجنزرات 22 طن", cat: "حفارات", year: 2021, cond: "جيدة جداً", loc: "الجزائر", pricePi: 1200, desc: "مناسب لأعمال الحفر والأساسات الثقيلة مع فحص تشغيلي." },
+      { id: "m2", name: "شاحنة قلابة 6x4", cat: "شاحنات", year: 2022, cond: "ممتازة", loc: "دبي", pricePi: 1850, desc: "مخصصة لنقل مواد البناء والركام لمسافات طويلة." },
+      { id: "m3", name: "رافعة شوكية 3.5 طن", cat: "رافعات", year: 2020, cond: "جيدة", loc: "القاهرة", pricePi: 740, desc: "عملية للمستودعات والموانئ والمناولة اليومية." },
+      { id: "m4", name: "لودر بعجلات أمامية", cat: "تحميل وجرارات", year: 2023, cond: "شبه جديدة", loc: "الرياض", pricePi: 1500, desc: "قدرة تحميل عالية مع كابينة مريحة ونظام هيدروليكي محدث." },
+      { id: "m5", name: "جرار زراعي/صناعي متوسط", cat: "تحميل وجرارات", year: 2021, cond: "جيدة جداً", loc: "تونس", pricePi: 980, desc: "متعدد الاستخدامات للمشاريع الزراعية والخدمية." }
+    ];
+
+    let activeItem = null;
+    const list = document.getElementById("list");
+    const qInput = document.getElementById("q");
+    const catSel = document.getElementById("cat");
+    const curSel = document.getElementById("cur");
+    const resetBtn = document.getElementById("reset");
+    const modal = document.getElementById("modal");
+    const mBody = document.getElementById("mBody");
+    const mMsg = document.getElementById("mMsg");
+    const mClose = document.getElementById("mClose");
+    const mGo = document.getElementById("mGo");
+
+    const fmt = n => Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+    function priceInfo(item, cur) {
+      const c = CURRENCIES[cur] || CURRENCIES.PI;
+      const pi = Number(item.pricePi);
+      return { cur,
